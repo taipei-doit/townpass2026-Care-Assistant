@@ -1,0 +1,50 @@
+import { reactive, ref } from 'vue';
+import { defineStore } from 'pinia';
+import { Loader } from '@googlemaps/js-api-loader';
+
+export const useGoogleMapsStore = defineStore('googleMaps', () => {
+  /**
+   * Google Maps API key，由 Vite 環境變數 VITE_GOOGLE_MAPS_API_KEY 提供（見 .env.example）。
+   * key 不進 git；沒有 key 時 isMapAvailable 為 false，畫面要顯示替代訊息。
+   */
+  const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY ?? '').trim();
+
+  /** 是否有設定 Google Maps API key */
+  const isMapAvailable = apiKey !== '';
+
+  const loader = new Loader({
+    apiKey,
+    version: 'weekly',
+    libraries: ['places', 'geometry']
+  });
+
+  /**
+   * 是否顯示未開啟取用位置權限通知
+   */
+  const showMapNotification = ref(false);
+
+  /**
+   * 獲取目前位置
+   */
+  const gettingPosition = () => {
+    if (navigator.geolocation) {
+      return new Promise((resolve, reject) => {
+        const option = {
+          enableAcuracy: false, // 提高精確度
+          maximumAge: 0, // 設定上一次位置資訊的有效期限(毫秒)
+          timeout: 10000 // 逾時計時器(毫秒)
+        };
+        navigator.geolocation.getCurrentPosition(resolve, reject, option);
+      });
+    } else {
+      alert('Does not support positioning!');
+    }
+  };
+
+  return {
+    loader,
+    isMapAvailable,
+    showMapNotification,
+    gettingPosition
+  };
+});

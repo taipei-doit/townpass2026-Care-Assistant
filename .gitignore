@@ -1,0 +1,131 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local dev environment (personal, never committed)
+# Agent tooling, local overrides, editor state that is not team-shared.
+.claude/
+.pi/
+.mise.local.toml
+pubspec_overrides.yaml
+
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Visual Studio Code related
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Android related
+**/android/**/gradle-wrapper.jar
+**/android/app/.cxx/
+**/android/.gradle
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+
+# iOS/XCode related
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync/
+**/ios/**/.sconsign.dblite
+**/ios/**/.tags*
+**/ios/**/.vagrant/
+**/ios/**/DerivedData/
+**/ios/**/Icon?
+**/ios/**/Pods/
+**/ios/**/.symlinks/
+**/ios/**/profile
+**/ios/**/xcuserdata
+**/ios/.generated/
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Internal documents (drafts, research notes, meeting notes, organizer attachments)
+# These live in the team cloud, not in this repo; see CONTRIBUTING.md.
+/research/
+*.g.dart
+*.gen.dart
+
+# Exceptions to above rules.
+!**/ios/**/default.mode1v3
+!**/ios/**/default.mode2v3
+!**/ios/**/default.pbxuser
+!**/ios/**/default.perspectivev3
+!/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
+
+# FVM Version Cache
+.fvm/
+
+# npm lockfiles (this repo uses pnpm under frontend/; see CONTRIBUTING.md)
+package-lock.json
+
+# Model weights stay out of git (see CONTRIBUTING.md)
+*.gguf
+*.safetensors
+
+# 本機 LLM 執行檔（llama-server 編譯產物），由 tools/llm-android/build_llama_server.sh 產生，不進版本控制
+/android/app/src/main/jniLibs/**/libllama_server.so
+/android/app/src/main/jniLibs/**/libomp.so
+/android/app/src/main/jniLibs/**/libwhisper_server.so
+
+# ASR 文件步驟產生的模型與上游建置目錄
+/models/ct2/
+/models/ggml-taiwan-tongues-*.bin
+/models/whisper.cpp/
+
+# 本機 BlueMagpie TTS 編譯產物與工具快取，不含模型或生成音訊
+/android/app/src/main/jniLibs/**/libtts_server.so
+/android/app/src/main/jniLibs/**/libttsbackbone.so
+/android/app/src/main/jniLibs/**/libc++_shared.so
+/tools/tts-android/build/
+/tools/tts-android/__pycache__/
